@@ -4,14 +4,6 @@ const fileInput = document.querySelector("#fileInput");
 const uploadButton = document.querySelector("#uploadButton");
 const previewArea = document.querySelector("#previewArea");
 const previewImage = document.querySelector("#previewImage");
-const editCanvas = document.querySelector("#editCanvas");
-const brushToolbar = document.querySelector("#brushToolbar");
-const brushSize = document.querySelector("#brushSize");
-const brushSizeValue = document.querySelector("#brushSizeValue");
-const removeBrush = document.querySelector("#removeBrush");
-const restoreBrush = document.querySelector("#restoreBrush");
-const undoBrush = document.querySelector("#undoBrush");
-const redoBrush = document.querySelector("#redoBrush");
 const emptyState = document.querySelector("#emptyState");
 const processing = document.querySelector("#processing");
 const processingMessage = document.querySelector("#processingMessage");
@@ -29,15 +21,6 @@ let resultUrl = null;
 let resultBlob = null;
 let showingOriginal = false;
 let busy = false;
-let sourceImage = null;
-let editContext = editCanvas.getContext("2d", { willReadFrequently: true });
-let brushMode = "remove";
-let isPainting = false;
-let lastPoint = null;
-let strokeSnapshot = null;
-let undoStack = [];
-let redoStack = [];
-const historyLimit = 20;
 
 function setStatus(message) {
   statusText.textContent = message;
@@ -57,83 +40,11 @@ function setPreviewBackground(value) {
 }
 
 function showImage() {
-  const hasResult = Boolean(resultUrl);
-  const showCanvas = hasResult && !showingOriginal;
-  previewImage.hidden = showCanvas || !sourceUrl;
-  editCanvas.hidden = !showCanvas;
-  if (showingOriginal && sourceUrl) previewImage.src = sourceUrl;
-  else if (!hasResult && sourceUrl) previewImage.src = sourceUrl;
-  emptyState.hidden = Boolean(sourceUrl);
-  brushToolbar.hidden = !hasResult || showingOriginal;
+  const url = showingOriginal ? sourceUrl : resultUrl || sourceUrl;
+  previewImage.src = url;
+  previewImage.hidden = !url;
+  emptyState.hidden = Boolean(url);
   compareButton.textContent = showingOriginal ? "Show result" : "Show original";
-}
-
-function loadImage(url) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = reject;
-    image.src = url;
-  });
-}
-
-function updateHistoryButtons() {
-  undoBrush.disabled = undoStack.length === 0;
-  redoBrush.disabled = redoStack.length === 0;
-}
-
-function saveHistory() {
-  if (!editCanvas.width || !editCanvas.height) return;
-  undoStack.push(editContext.getImageData(0, 0, editCanvas.width, editCanvas.height));
-  if (undoStack.length > historyLimit) undoStack.shift();
-  redoStack = [];
-  updateHistoryButtons();
-}
-
-function restoreSnapshot(snapshot) {
-  if (!snapshot) return;
-  editContext.putImageData(snapshot, 0, 0);
-}
-
-function canvasPoint(event) {
-  const rect = editCanvas.getBoundingClientRect();
-  return {
-    x: (event.clientX - rect.left) * editCanvas.width / rect.width,
-    y: (event.clientY - rect.top) * editCanvas.height / rect.height
-  };
-}
-
-function paintSegment(from, to) {
-  const width = Number(brushSize.value) * editCanvas.width / editCanvas.getBoundingClientRect().width;
-  editContext.save();
-  editContext.lineCap = "round";
-  editContext.lineJoin = "round";
-  editContext.lineWidth = width;
-  editContext.beginPath();
-  editContext.moveTo(from.x, from.y);
-  editContext.lineTo(to.x, to.y);
-  if (brushMode === "remove") {
-    editContext.globalCompositeOperation = "destination-out";
-    editContext.strokeStyle = "rgba(0,0,0,1)";
-    editContext.stroke();
-  } else if (sourceImage) {
-    editContext.globalCompositeOperation = "source-over";
-    editContext.beginPath();
-    editContext.moveTo(from.x, from.y);
-    editContext.lineTo(to.x, to.y);
-    editContext.lineWidth = width;
-    editContext.lineCap = "round";
-    editContext.lineJoin = "round";
-    editContext.clip();
-    editContext.drawImage(sourceImage, 0, 0, editCanvas.width, editCanvas.height);
-  }
-  editContext.restore();
-}
-
-function setBrushMode(mode) {
-  brushMode = mode;
-  removeBrush.classList.toggle("active", mode === "remove");
-  restoreBrush.classList.toggle("active", mode === "restore");
 }
 
 function resetEditor() {
@@ -141,14 +52,6 @@ function resetEditor() {
   revoke(resultUrl);
   sourceFile = sourceUrl = resultUrl = resultBlob = null;
   showingOriginal = false;
-  sourceImage = null;
-  editCanvas.width = 0;
-  editCanvas.height = 0;
-  editCanvas.hidden = true;
-  brushToolbar.hidden = true;
-  undoStack = [];
-  redoStack = [];
-  updateHistoryButtons();
   previewImage.removeAttribute("src");
   previewImage.hidden = true;
   emptyState.hidden = false;
@@ -200,16 +103,6 @@ async function processImage() {
     });
     resultBlob = blob;
     resultUrl = URL.createObjectURL(blob);
-    sourceImage = await loadImage(sourceUrl);
-    const resultImage = await loadImage(resultUrl);
-    editCanvas.width = resultImage.naturalWidth;
-    editCanvas.height = resultImage.naturalHeight;
-    editContext = editCanvas.getContext("2d", { willReadFrequently: true });
-    editContext.clearRect(0, 0, editCanvas.width, editCanvas.height);
-    editContext.drawImage(resultImage, 0, 0);
-    undoStack = [];
-    redoStack = [];
-    updateHistoryButtons();
     showingOriginal = false;
     showImage();
     downloadButton.disabled = false;
@@ -257,19 +150,14 @@ compareButton.addEventListener("click", () => {
 resetButton.addEventListener("click", resetEditor);
 
 downloadButton.addEventListener("click", () => {
-  if (!resultBlob || !editCanvas.width) return;
-  editCanvas.toBlob((blob) => {
-    if (!blob) return;
-    const downloadUrl = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    const baseName = (sourceFile?.name || "image").replace(/\\.[^.]+$/, "");
-    link.href = downloadUrl;
-    link.download = baseName + "-no-background.png";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-  }, "image/png");
+  if (!resultBlob) return;
+  const link = document.createElement("a");
+  const baseName = (sourceFile?.name || "image").replace(/\.[^.]+$/, "");
+  link.href = resultUrl;
+  link.download = baseName + "-no-background.png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 });
 
 document.querySelectorAll(".swatch").forEach((button) => {
@@ -279,58 +167,6 @@ customColor.addEventListener("input", (event) => {
   document.querySelectorAll(".swatch").forEach((button) => button.classList.remove("active"));
   previewArea.classList.remove("checker");
   previewArea.style.backgroundColor = event.target.value;
-});
-
-brushSize.addEventListener("input", () => {
-  brushSizeValue.value = brushSize.value + " px";
-  brushSizeValue.textContent = brushSize.value + " px";
-});
-removeBrush.addEventListener("click", () => setBrushMode("remove"));
-restoreBrush.addEventListener("click", () => setBrushMode("restore"));
-
-editCanvas.addEventListener("pointerdown", (event) => {
-  if (editCanvas.hidden || showingOriginal || busy) return;
-  event.preventDefault();
-  editCanvas.setPointerCapture(event.pointerId);
-  isPainting = true;
-  lastPoint = canvasPoint(event);
-  strokeSnapshot = editContext.getImageData(0, 0, editCanvas.width, editCanvas.height);
-  paintSegment(lastPoint, lastPoint);
-});
-editCanvas.addEventListener("pointermove", (event) => {
-  if (!isPainting) return;
-  event.preventDefault();
-  const point = canvasPoint(event);
-  paintSegment(lastPoint, point);
-  lastPoint = point;
-});
-function finishStroke() {
-  if (!isPainting) return;
-  isPainting = false;
-  lastPoint = null;
-  if (strokeSnapshot) {
-    undoStack.push(strokeSnapshot);
-    if (undoStack.length > historyLimit) undoStack.shift();
-    redoStack = [];
-  }
-  strokeSnapshot = null;
-  updateHistoryButtons();
-}
-editCanvas.addEventListener("pointerup", finishStroke);
-editCanvas.addEventListener("pointercancel", finishStroke);
-editCanvas.addEventListener("lostpointercapture", finishStroke);
-
-undoBrush.addEventListener("click", () => {
-  if (!undoStack.length) return;
-  redoStack.push(editContext.getImageData(0, 0, editCanvas.width, editCanvas.height));
-  restoreSnapshot(undoStack.pop());
-  updateHistoryButtons();
-});
-redoBrush.addEventListener("click", () => {
-  if (!redoStack.length) return;
-  undoStack.push(editContext.getImageData(0, 0, editCanvas.width, editCanvas.height));
-  restoreSnapshot(redoStack.pop());
-  updateHistoryButtons();
 });
 
 setPreviewBackground("checker");
