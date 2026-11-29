@@ -53,3 +53,17 @@ h2{font-size:13px;margin:1px 0 3px;font-weight:650}
 footer{text-align:center;color:#758195;font-size:10px;padding:23px 0 0}footer a{color:#aaa0ff;text-decoration:none}
 @media(max-width:800px){.page{padding:34px 16px 24px}.editor{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line)}.preview-area{min-height:390px}.topbar{padding:0 18px}}
 @media(max-width:480px){.workspace{padding:13px}.workspace-head{align-items:flex-start}.preview-actions{flex-direction:column}.preview-area{min-height:320px}.sidebar{padding:20px 17px}.workspace-foot{align-items:flex-start;flex-direction:column;gap:3px}}
+
+.brush-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:0 0 14px}
+.brush-toolbar[hidden]{display:none}
+.brush-modes,.brush-history{display:flex;gap:5px}
+.brush-mode,.brush-history button{border:1px solid #354052;background:#202735;color:#c5ccda;border-radius:7px;padding:7px 12px;font-size:10px}
+.brush-mode.active{background:#39315f;border-color:#9586ff;color:#fff}
+.brush-size-control{display:flex;align-items:center;gap:9px;color:#c3cbd7;font-size:10px}
+.brush-size-control output{color:#a99cff;min-width:38px}
+.brush-size-control input{width:105px;accent-color:#9686ff}
+.brush-history button:disabled{opacity:.35;cursor:not-allowed}
+.brush-help{font-size:10px;color:#8490a2}
+#editCanvas{display:block;position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;touch-action:none;cursor:crosshair}
+#editCanvas[hidden]{display:none}
+@media(max-width:600px){.brush-toolbar{gap:9px}.brush-help{width:100%}.brush-size-control input{width:90px}}
