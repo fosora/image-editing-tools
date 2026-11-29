@@ -117,9 +117,6 @@ function paintSegment(from, to) {
     editContext.strokeStyle = "rgba(0,0,0,1)";
     editContext.stroke();
   } else if (sourceImage) {
-    editContext.strokeStyle = "#fff";
-    editContext.stroke();
-    editContext.globalCompositeOperation = "source-over";
     editContext.globalCompositeOperation = "source-over";
     editContext.beginPath();
     editContext.moveTo(from.x, from.y);
@@ -260,14 +257,19 @@ compareButton.addEventListener("click", () => {
 resetButton.addEventListener("click", resetEditor);
 
 downloadButton.addEventListener("click", () => {
-  if (!resultBlob) return;
-  const link = document.createElement("a");
-  const baseName = (sourceFile?.name || "image").replace(/\.[^.]+$/, "");
-  link.href = resultUrl;
-  link.download = baseName + "-no-background.png";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  if (!resultBlob || !editCanvas.width) return;
+  editCanvas.toBlob((blob) => {
+    if (!blob) return;
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const baseName = (sourceFile?.name || "image").replace(/\\.[^.]+$/, "");
+    link.href = downloadUrl;
+    link.download = baseName + "-no-background.png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  }, "image/png");
 });
 
 document.querySelectorAll(".swatch").forEach((button) => {
