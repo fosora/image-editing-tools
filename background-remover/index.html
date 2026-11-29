@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Remove image backgrounds locally in your browser with AI.">
+  <title>Background Remover — Image Editing Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Image Editing Tools home">
+      <span class="brand-mark">IE</span>
+      <span>Image Editing Tools</span>
+    </a>
+    <a class="back-link" href="../index.html">All tools</a>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div class="eyebrow">AI IMAGE TOOL</div>
+      <h1>Background remover</h1>
+      <p>Remove the background from any image in seconds. Your image stays on this device and is never uploaded to a server.</p>
+    </section>
+
+    <section class="editor" aria-label="Background removal editor">
+      <aside class="sidebar">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <div><h2>Upload image</h2><p>Choose a JPG, PNG or WebP image.</p></div>
+        </div>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+        <button class="upload-zone" id="uploadButton" type="button">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Choose an image</strong>
+          <span>or drag and drop it here</span>
+          <small>Maximum recommended size: 8 MB</small>
+        </button>
+        <div class="file-info" id="fileInfo" hidden></div>
+
+        <div class="separator"></div>
+        <div class="section-heading">
+          <span class="step">02</span>
+          <div><h2>Background preview</h2><p>Change the preview color. The downloaded PNG stays transparent.</p></div>
+        </div>
+        <div class="swatches" role="group" aria-label="Preview background color">
+          <button class="swatch active checker" data-bg="checker" aria-label="Transparent checkerboard" title="Transparent"></button>
+          <button class="swatch white" data-bg="#ffffff" aria-label="White background" title="White"></button>
+          <button class="swatch dark" data-bg="#20242c" aria-label="Dark background" title="Dark"></button>
+          <button class="swatch blue" data-bg="#dbeafe" aria-label="Blue background" title="Blue"></button>
+          <label class="color-picker" title="Custom background">
+            <input id="customColor" type="color" value="#e8e5df" aria-label="Custom preview color">
+          </label>
+        </div>
+
+        <div class="separator"></div>
+        <div class="section-heading">
+          <span class="step">03</span>
+          <div><h2>Export</h2><p>Save your cutout as a transparent PNG.</p></div>
+        </div>
+        <button class="download-button" id="downloadButton" type="button" disabled>Download PNG <span>↓</span></button>
+        <p class="privacy-note">Processing runs locally in your browser using the IMG.LY AI model.</p>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-head">
+          <div><span class="workspace-title">Preview</span><span class="workspace-subtitle" id="imageState">No image selected</span></div>
+          <div class="preview-actions">
+            <button id="compareButton" type="button" disabled>Show original</button>
+            <button id="resetButton" type="button" disabled>Remove image</button>
+          </div>
+        </div>
+        <div class="preview-area checker" id="previewArea">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">▧</div>
+            <h3>Your image will appear here</h3>
+            <p>Upload an image to get started.</p>
+          </div>
+          <img id="previewImage" alt="Image preview" hidden>
+          <div class="processing" id="processing" hidden>
+            <div class="spinner"></div>
+            <strong>Removing background…</strong>
+            <span id="processingMessage">Preparing the AI model. The first run may take a little longer.</span>
+          </div>
+        </div>
+        <div class="workspace-foot">
+          <span id="statusText">Ready when you are</span>
+          <span>PNG · Transparent background</span>
+        </div>
+      </section>
+    </section>
+    <footer>Powered by <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noreferrer">IMG.LY Background Removal</a></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
