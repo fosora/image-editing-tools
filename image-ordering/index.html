@@ -41,6 +41,13 @@
         <button class="text-button" id="clearButton" type="button" disabled>Clear all</button>
       </div>
     </section>
+    <dialog class="preview-dialog" id="previewDialog" aria-labelledby="previewName">
+      <div class="preview-header">
+        <span id="previewName"></span>
+        <button class="preview-close" id="closePreview" type="button" aria-label="Close preview">Close</button>
+      </div>
+      <img id="previewImage" class="preview-image" alt="">
+    </dialog>
     <footer>Images never leave your device. Exported files are converted to PNG and named by their current order.</footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
