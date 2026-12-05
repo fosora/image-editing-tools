@@ -1,6 +1,13 @@
 # Image Editing Tools
 
-Image Editing Tools is a local browser application that includes the Censorship Tool and Motion Mask. Images are processed in the browser and are not uploaded to a server.
+Image Editing Tools is a collection of browser-based image utilities. Images are processed locally in your browser and are not uploaded to a server.
+
+## Available tools
+
+- **Censorship Tool** — apply pixelated effects to selected image areas.
+- **Motion Mask** — create motion-based masks and effects.
+- **Background Remover** — remove image backgrounds with AI.
+- **Image Ordering** — add multiple images, reorder them with drag and drop, and download them as numbered PNG files in a ZIP archive.
 
 ## Run locally
 
@@ -21,6 +28,6 @@ PORT=3000 HOST=127.0.0.1 npm start
 
 Do not open `motion-mask/index.html` directly from the filesystem. Motion Mask uses JavaScript modules, which browsers reliably load through a local HTTP server.
 
-## Motion Mask areas and effects
+## Image Ordering
 
-In Motion Mask's **Paint** panel, use **Export JSON** to save the painted areas and each layer's motion settings. The source image is not included in this file. To restore them, open an image with the same dimensions, then choose **Import JSON**. This lets you apply the saved areas and effects to another image without exporting image content.
+Open `image-ordering/index.html` from the home page. Add images using the file picker or drag-and-drop area, then drag the cards to set their order. Choose **Download all as ZIP** to export the images as `1.png`, `2.png`, and so on. Images are converted to PNG and remain on your device.
