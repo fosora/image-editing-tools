@@ -28,6 +28,3 @@ PORT=3000 HOST=127.0.0.1 npm start
 
 Do not open `motion-mask/index.html` directly from the filesystem. Motion Mask uses JavaScript modules, which browsers reliably load through a local HTTP server.
 
-## Image Ordering
-
-Open `image-ordering/index.html` from the home page. Add images using the file picker or drag-and-drop area, then drag the cards to set their order. Choose **Download all as ZIP** to export the images as `1.png`, `2.png`, and so on. Images are converted to PNG and remain on your device.
