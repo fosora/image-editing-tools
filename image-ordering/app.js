@@ -151,20 +151,20 @@
   }
 
   download.addEventListener('click', async () => {
-    if (!images.length || !window.JSZip) {
-      status.textContent = 'Could not load the ZIP library. Check your internet connection and reload.';
+    if (!images.length || typeof window.createZipBlob !== 'function') {
+      status.textContent = 'The ZIP generator is unavailable. Reload the page and try again.';
       return;
     }
     download.disabled = true;
     status.textContent = 'Preparing numbered PNG files…';
     try {
-      const zip = new JSZip();
+      const zipFiles = [];
       for (let i = 0; i < images.length; i++) {
         const png = await toPng(images[i].file);
-        zip.file((i + 1) + '.png', png);
+        zipFiles.push({ name: (i + 1) + '.png', data: png });
         status.textContent = 'Preparing image ' + (i + 1) + ' of ' + images.length + '…';
       }
-      const blob = await zip.generateAsync({ type: 'blob' });
+      const blob = await window.createZipBlob(zipFiles);
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
