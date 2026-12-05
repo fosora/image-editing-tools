@@ -3,23 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Editor Online</title>
+    <title>Image Editing Tools</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <header class="site-header"><h1 class="site-title">Image Editor Online</h1></header>
+    <header class="site-header">
+        <h1 class="site-title">Image Editor Online</h1>
+    </header>
+
     <main class="home">
-        <section class="home-card">
-            <div class="home-content">
-                <span class="home-label">IMAGE TOOLS</span>
-                <h2 class="home-title">Image Editing Tools</h2>
-                <p class="home-description">Choose an image editing tool to get started.</p>
-                <div class="home-actions">
-                    <a class="button button-primary" href="censorship/index.html">Open Censorship Tool</a>
-                    <a class="button button-primary" href="motion-mask/index.html">Open Motion Mask</a>
-                    <a class="button button-primary" href="background-remover/index.html">Open Background Remover</a>
-                    <a class="button button-primary" href="image-ordering/index.html">Open Image Ordering</a>
-                </div>
+        <section class="home-content" aria-labelledby="home-title">
+            <span class="home-label">IMAGE TOOLS</span>
+            <h2 class="home-title" id="home-title">Image Editing Tools</h2>
+            <p class="home-description">Choose a tool to edit, enhance, and organize your images.</p>
+
+            <div class="tools-grid">
+                <a class="tool-card" href="censorship/index.html">
+                    <img class="tool-thumbnail" src="https://placehold.co/640x360/252b3b/ffffff?text=Censorship" alt="Censorship tool preview">
+                    <div class="tool-card-content">
+                        <h3 class="tool-title">Censorship</h3>
+                        <p class="tool-description">Apply censorship effects to selected areas of your images.</p>
+                        <span class="tool-link">Open tool</span>
+                    </div>
+                </a>
+
+                <a class="tool-card" href="motion-mask/index.html">
+                    <img class="tool-thumbnail" src="https://placehold.co/640x360/303747/ffffff?text=Motion+Mask" alt="Motion Mask tool preview">
+                    <div class="tool-card-content">
+                        <h3 class="tool-title">Motion Mask</h3>
+                        <p class="tool-description">Create and edit masks for motion-based image workflows.</p>
+                        <span class="tool-link">Open tool</span>
+                    </div>
+                </a>
+
+                <a class="tool-card" href="background-remover/index.html">
+                    <img class="tool-thumbnail" src="https://placehold.co/640x360/263a35/ffffff?text=Background+Remover" alt="Background Remover tool preview">
+                    <div class="tool-card-content">
+                        <h3 class="tool-title">Background Remover</h3>
+                        <p class="tool-description">Remove image backgrounds and refine the result with a brush.</p>
+                        <span class="tool-link">Open tool</span>
+                    </div>
+                </a>
+
+                <a class="tool-card" href="image-ordering/index.html">
+                    <img class="tool-thumbnail" src="https://placehold.co/640x360/3b3028/ffffff?text=Image+Ordering" alt="Image Ordering tool preview">
+                    <div class="tool-card-content">
+                        <h3 class="tool-title">Image Ordering</h3>
+                        <p class="tool-description">Arrange, preview, and manage a collection of images.</p>
+                        <span class="tool-link">Open tool</span>
+                    </div>
+                </a>
             </div>
         </section>
     </main>
