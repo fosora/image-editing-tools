@@ -25,7 +25,7 @@
     list.replaceChildren();
     images.forEach((item, index) => {
       const card = document.createElement('li');
-      card.className = 'image-card';
+      card.className = 'image-item';
       card.draggable = true;
       card.dataset.id = item.id;
       card.addEventListener('dragstart', event => {
@@ -36,7 +36,7 @@
       });
       card.addEventListener('dragend', () => {
         draggedId = null;
-        list.querySelectorAll('.image-card').forEach(el => el.classList.remove('dragging','drag-over'));
+        list.querySelectorAll('.image-item').forEach(el => el.classList.remove('dragging','drag-over'));
       });
       card.addEventListener('dragover', event => {
         event.preventDefault();
@@ -55,6 +55,8 @@
         update();
       });
 
+      const imageCard = document.createElement('div');
+      imageCard.className = 'image-card';
       const thumb = document.createElement('div');
       thumb.className = 'thumb';
       const img = document.createElement('img');
@@ -88,7 +90,8 @@
       caption.className = 'image-caption';
       caption.textContent = item.file.name;
       caption.title = item.file.name;
-      card.append(thumb, meta, caption);
+      imageCard.append(thumb);
+      card.append(imageCard, meta, caption);
       list.append(card);
     });
   }
