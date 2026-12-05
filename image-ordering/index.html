@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reorder multiple images with drag and drop and download them as numbered PNG files.">
+  <title>Image ordering — Image Editing Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">IE</span><span>Image Editing Tools</span></a>
+    <a class="back-link" href="../index.html">All tools</a>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <div class="eyebrow">IMAGE TOOL</div>
+      <h1>Image ordering</h1>
+      <p>Add multiple images, drag them into the order you want, then download them together as numbered PNG files.</p>
+    </section>
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <h2>Your images <span id="imageCount">0</span></h2>
+          <p>Drag cards to change their order. The first image will be <code>1.png</code>.</p>
+        </div>
+        <div class="actions">
+          <input id="fileInput" type="file" accept="image/*" multiple hidden>
+          <button class="button secondary" id="addButton" type="button">Add images</button>
+          <button class="button primary" id="downloadButton" type="button" disabled>Download all as ZIP</button>
+        </div>
+      </div>
+      <button class="dropzone" id="dropzone" type="button">
+        <strong>Choose images or drop them here</strong>
+        <span>Supports multiple image files. Images are processed locally in your browser.</span>
+      </button>
+      <ol class="image-list" id="imageList" aria-label="Ordered images"></ol>
+      <div class="empty" id="emptyState">No images added yet.</div>
+      <div class="footer-actions">
+        <span id="status" role="status">Add images to get started.</span>
+        <button class="text-button" id="clearButton" type="button" disabled>Clear all</button>
+      </div>
+    </section>
+    <dialog class="preview-dialog" id="previewDialog" aria-labelledby="previewName">
+      <div class="preview-header">
+        <span id="previewName"></span>
+        <button class="preview-close" id="closePreview" type="button" aria-label="Close preview">Close</button>
+      </div>
+      <img id="previewImage" class="preview-image" alt="">
+    </dialog>
+    <footer>Images never leave your device. Exported files are converted to PNG and named by their current order.</footer>
+  </main>
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
