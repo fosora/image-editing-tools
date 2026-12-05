@@ -8,6 +8,10 @@
   const status = document.getElementById('status');
   const download = document.getElementById('downloadButton');
   const clear = document.getElementById('clearButton');
+  const previewDialog = document.getElementById('previewDialog');
+  const previewImage = document.getElementById('previewImage');
+  const previewName = document.getElementById('previewName');
+  const closePreview = document.getElementById('closePreview');
   let images = [];
   let draggedId = null;
   let nextId = 0;
@@ -56,6 +60,8 @@
       const img = document.createElement('img');
       img.src = item.url;
       img.alt = item.file.name;
+      img.addEventListener('click', () => openPreview(item));
+      img.title = 'Click to preview';
       thumb.append(img);
       const meta = document.createElement('div');
       meta.className = 'card-meta';
@@ -71,16 +77,33 @@
       remove.type = 'button';
       remove.textContent = '×';
       remove.setAttribute('aria-label', 'Remove ' + item.file.name);
-      remove.addEventListener('click', () => {
+      remove.addEventListener('click', event => {
+        event.stopPropagation();
         URL.revokeObjectURL(item.url);
         images = images.filter(x => x.id !== item.id);
         update();
       });
-      meta.append(order, name, remove);
-      card.append(thumb, meta);
+      meta.append(order, remove);
+      const caption = document.createElement('div');
+      caption.className = 'image-caption';
+      caption.textContent = item.file.name;
+      caption.title = item.file.name;
+      card.append(thumb, meta, caption);
       list.append(card);
     });
   }
+
+  function openPreview(item) {
+    previewImage.src = item.url;
+    previewImage.alt = item.file.name;
+    previewName.textContent = item.file.name;
+    previewDialog.showModal();
+  }
+
+  closePreview.addEventListener('click', () => previewDialog.close());
+  previewDialog.addEventListener('click', event => {
+    if (event.target === previewDialog) previewDialog.close();
+  });
 
   function addFiles(fileList) {
     const files = Array.from(fileList).filter(file => file.type.startsWith('image/'));
